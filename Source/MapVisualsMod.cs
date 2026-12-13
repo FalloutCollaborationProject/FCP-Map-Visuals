@@ -15,11 +15,13 @@ public sealed class MapVisualsSettings : ModSettings
 {
     internal WorldLabelStyle style = WorldLabelStyle.Classic;
     internal bool murkyOceans = true;
+    internal bool atmosphericEffects = true;
 
     public override void ExposeData()
     {
         Scribe_Values.Look(ref style, "worldLabelStyle", WorldLabelStyle.Classic);
         Scribe_Values.Look(ref murkyOceans, "murkyOceans", true);
+        Scribe_Values.Look(ref atmosphericEffects, "atmosphericEffects", true);
     }
 }
 
@@ -56,7 +58,17 @@ public sealed class MapVisualsMod : Mod
         listing.GapLine();
         bool previous = Settings.murkyOceans;
         listing.CheckboxLabeled("Murky oceans", ref Settings.murkyOceans);
+        bool previousAtmosphere = Settings.atmosphericEffects;
+        listing.CheckboxLabeled("Atmospheric effects", ref Settings.atmosphericEffects,
+            "Soften clouds and give the planet a subtle teal glow when zoomed out.");
         listing.End();
+
+        if (previousAtmosphere != Settings.atmosphericEffects &&
+            Find.World is { renderer: { } worldRenderer, grid.Surface: { } root })
+        {
+            worldRenderer.SetDirty<WorldDrawLayer_Clouds>(root);
+            worldRenderer.SetDirty<WorldDrawLayer_Glow>(root);
+        }
 
         if (previous != Settings.murkyOceans)
         {

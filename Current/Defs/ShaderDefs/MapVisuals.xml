@@ -51,4 +51,44 @@
         <defName>FCP_DeepOcean</defName>
         <shaderPath>FCP_DeepOcean</shaderPath>
     </ShaderTypeDef>
+    <ShaderDef>
+        <defName>FCP_Clouds</defName>
+        <shaderProgram>
+          <fragmentShaderFileName>FCP_Clouds.frag.glsl</fragmentShaderFileName>
+          <transparent>true</transparent>
+          <depthWrite>false</depthWrite>
+          <textureWrapOverrides>
+            <li>
+              <key>_SunsetColorRamp</key>
+              <value>Clamp</value>
+            </li>
+            <li>
+              <key>_NoiseTex</key>
+              <value>Repeat</value>
+            </li>
+            <li>
+              <key>_CloudTex</key>
+              <value>Repeat</value>
+            </li>
+          </textureWrapOverrides>
+        </shaderProgram>
+    </ShaderDef>
+    <ShaderTypeDef>
+        <defName>FCP_Clouds</defName>
+        <shaderPath>FCP_Clouds</shaderPath>
+    </ShaderTypeDef>
+    <ShaderDef>
+        <defName>FCP_PlanetGlow</defName>
+        <shaderProgram>
+          <fragmentShaderFileName>FCP_PlanetGlow.frag.glsl</fragmentShaderFileName>
+          <useTexture>false</useTexture>
+          <blendMode>Additive</blendMode>
+          <depthTest>false</depthTest>
+          <depthWrite>false</depthWrite>
+        </shaderProgram>
+    </ShaderDef>
+    <ShaderTypeDef>
+        <defName>FCP_PlanetGlow</defName>
+        <shaderPath>FCP_PlanetGlow</shaderPath>
+    </ShaderTypeDef>
 </Defs>
