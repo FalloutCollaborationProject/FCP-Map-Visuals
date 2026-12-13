@@ -22,7 +22,7 @@ internal static class WorldFeatureTextMesh_Init_Patch
     [HarmonyPatch(nameof(WorldFeatureTextMesh_TextMeshPro.Init))]
     private static void ApplyFont(TextMeshPro ___textMesh)
     {
-        if (SupportsAnton && WorldFeatureFont.Anton != null)
+        if (MapVisualsMod.Settings.style != WorldLabelStyle.Disabled && SupportsAnton && WorldFeatureFont.Anton != null)
             ___textMesh.font = WorldFeatureFont.Anton;
     }
 

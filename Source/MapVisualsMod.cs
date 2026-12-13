@@ -8,19 +8,30 @@ namespace FCP.MapVisuals;
 internal enum WorldLabelStyle
 {
     Outlined,
-    Classic
+    Classic,
+    Disabled
+}
+
+internal enum OceanStyle
+{
+    Murky,
+    Soft,
+    Disabled
 }
 
 public sealed class MapVisualsSettings : ModSettings
 {
     internal WorldLabelStyle style = WorldLabelStyle.Classic;
-    internal bool murkyOceans = true;
+    internal OceanStyle oceanStyle = OceanStyle.Murky;
     internal bool atmosphericEffects = true;
 
     public override void ExposeData()
     {
         Scribe_Values.Look(ref style, "worldLabelStyle", WorldLabelStyle.Classic);
-        Scribe_Values.Look(ref murkyOceans, "murkyOceans", true);
+        bool legacyMurky = true;
+        if (Scribe.mode == LoadSaveMode.LoadingVars)
+            Scribe_Values.Look(ref legacyMurky, "murkyOceans", true);
+        Scribe_Values.Look(ref oceanStyle, "oceanStyle", legacyMurky ? OceanStyle.Murky : OceanStyle.Disabled);
         Scribe_Values.Look(ref atmosphericEffects, "atmosphericEffects", true);
     }
 }
@@ -45,19 +56,27 @@ public sealed class MapVisualsMod : Mod
         listing.Begin(inRect);
         listing.Label("World map labels");
         listing.GapLine();
-        
+
         WorldLabelStyle selected = Settings.style;
-        if (listing.RadioButton("Outlined", selected == WorldLabelStyle.Outlined))
+        if (listing.RadioButton("Outlined", selected == WorldLabelStyle.Outlined, tooltip: "Dark lettering with a white outline."))
             selected = WorldLabelStyle.Outlined;
-        listing.Label("Dark lettering with a white outline.");
-        listing.Gap();
-        if (listing.RadioButton("Classic", selected == WorldLabelStyle.Classic))
+        if (listing.RadioButton("Classic", selected == WorldLabelStyle.Classic, tooltip: "Translucent white lettering."))
             selected = WorldLabelStyle.Classic;
-        
-        listing.Label("Translucent white lettering.");
+        if (listing.RadioButton("Disabled", selected == WorldLabelStyle.Disabled, tooltip: "Use vanilla world labels."))
+            selected = WorldLabelStyle.Disabled;
+
+        listing.Gap();
+        listing.Label("Ocean style");
         listing.GapLine();
-        bool previous = Settings.murkyOceans;
-        listing.CheckboxLabeled("Murky oceans", ref Settings.murkyOceans);
+        OceanStyle ocean = Settings.oceanStyle;
+        if (listing.RadioButton("Murky", ocean == OceanStyle.Murky, tooltip: "Dark green-grey water on the surface and in orbit."))
+            ocean = OceanStyle.Murky;
+        if (listing.RadioButton("Soft", ocean == OceanStyle.Soft, tooltip: "A subtle blue-green tint on the surface only."))
+            ocean = OceanStyle.Soft;
+        if (listing.RadioButton("Disabled", ocean == OceanStyle.Disabled, tooltip: "Use vanilla oceans."))
+            ocean = OceanStyle.Disabled;
+
+        listing.GapLine();
         bool previousAtmosphere = Settings.atmosphericEffects;
         listing.CheckboxLabeled("Atmospheric effects", ref Settings.atmosphericEffects,
             "Soften clouds and give the planet a subtle teal glow when zoomed out.");
@@ -70,8 +89,9 @@ public sealed class MapVisualsMod : Mod
             worldRenderer.SetDirty<WorldDrawLayer_Glow>(root);
         }
 
-        if (previous != Settings.murkyOceans)
+        if (ocean != Settings.oceanStyle)
         {
+            Settings.oceanStyle = ocean;
             OceanTexture.Apply();
             if (Find.World is { renderer: { } renderer, grid.Surface: { } surface })
             {

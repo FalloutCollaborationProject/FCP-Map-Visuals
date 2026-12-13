@@ -13,6 +13,11 @@ layout(set = 0, binding = 1) uniform FragmentUniforms
     mat4 ViewProj;
 } uFragment;
 
+layout(set = 2, binding = 0) uniform MaterialUniforms
+{
+    float _FCPSoftOcean;
+} uMaterial;
+
 const vec4 MaxSeaDepthColor = vec4(0.118, 0.153, 0.155, 1.0);
 
 const vec3 NightColor = vec3(0.482, 0.603, 0.682);
@@ -40,9 +45,10 @@ vec4 oceanSpecularColor(vec3 normal, vec3 lightDir)
 
 void main()
 {
+    vec4 deepColor = mix(MaxSeaDepthColor, vec4(0.173, 0.204, 0.259, 1.0), 0.55 * uMaterial._FCPSoftOcean);
     vec3 normal = normalize(vWorldPos);
     // applySeaDepthToOceanColor(white, depthFactor = 1.0) collapses to the max-sea-depth colour.
-    vec4 fin = MaxSeaDepthColor;
+    vec4 fin = deepColor;
     fin.rgb *= sunDiffuseLight(normal, uFragment.SunDir.xyz);
     fin += oceanSpecularColor(normal, uFragment.SunDir.xyz);
     fin.a = 1.0;

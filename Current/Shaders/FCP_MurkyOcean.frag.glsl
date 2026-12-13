@@ -15,6 +15,7 @@ layout(set = 0, binding = 1) uniform FragmentUniforms
 
 layout(set = 2, binding = 0) uniform MaterialUniforms
 {
+    float _FCPSoftOcean;
     vec4 _Color;      // @color @default = vec4(1.0, 1.0, 1.0, 1.0)
     vec4 _MainTex_ST; // @default = vec4(0.0, 0.0, 1.0, 1.0)
 } uMaterial;
@@ -69,17 +70,20 @@ vec4 oceanSpecularColor(vec3 normal, vec3 lightDir)
 
 void main()
 {
+    vec4 deepColor = mix(MaxSeaDepthColor, vec4(0.173, 0.204, 0.259, 1.0), 0.55 * uMaterial._FCPSoftOcean);
     vec3 normal = normalize(vWorldPos);
     vec2 uv = sphereCoordsToUV(normal) * vec2(1.0, -1.0); // unity textures are bottom up, repeat wrap does the rest
 
     vec4 fin = texture(_MainTex, uv * BiomeTextureUVMultiplier);
+    // Soft keeps the vanilla texture and mixes in the murky texture's base tone.
+    fin.rgb = mix(fin.rgb, vec3(0.15, 0.19, 0.16), 0.45 * uMaterial._FCPSoftOcean);
     fin *= texture(_MacroTex, uv * MacroTextureUVMultiplier);   // macro overlay, before sea depth (per getOceanColor)
 
-    fin.rgb += vec3(0.013, 0.016, 0.030);
+    fin.rgb += vec3(0.013, 0.016, 0.030) * (1.0 - 0.55 * uMaterial._FCPSoftOcean);
     float elevY = min(vUv.y, 0.0);
     float depthFactor = pow(min(elevY / MaxSeaDepthAtElevation, 1.0), SeaDepthPowFactor);
     fin *= 1.0 - depthFactor * MaxSeaDepthBiomeTexColMultiplier;
-    fin = mix(fin, MaxSeaDepthColor, depthFactor);
+    fin = mix(fin, deepColor, depthFactor);
 
     // Coast glow (shallow water brightens slightly).
     fin += (1.0 - min(elevY / CoastMinElevation, 1.0)) * CoastColorStrength;
