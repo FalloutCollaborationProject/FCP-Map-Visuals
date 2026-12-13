@@ -15,4 +15,40 @@
         <defName>FCP_OutlinedWorldText</defName>
         <shaderPath>FCP_OutlinedWorldText</shaderPath>
     </ShaderTypeDef>
+    <ShaderDef>
+        <defName>FCP_MurkyOcean</defName>
+      <shaderProgram>
+        <fragmentShaderFileName>FCP_MurkyOcean.frag.glsl</fragmentShaderFileName>
+        <stencilEnabled>true</stencilEnabled>
+        <stencilCompare>Always</stencilCompare>
+        <stencilPassOp>Replace</stencilPassOp>
+        <stencilRef>1</stencilRef>
+        <stencilWriteMask>1</stencilWriteMask>
+        <textureWrapOverrides>
+          <li>
+            <key>_MainTex</key>
+            <value>Repeat</value>
+          </li>
+          <li>
+            <key>_MacroTex</key>
+            <value>Repeat</value>
+          </li>
+        </textureWrapOverrides>
+      </shaderProgram>
+    </ShaderDef>
+    <ShaderTypeDef>
+        <defName>FCP_MurkyOcean</defName>
+        <shaderPath>FCP_MurkyOcean</shaderPath>
+    </ShaderTypeDef>
+    <ShaderDef>
+        <defName>FCP_DeepOcean</defName>
+      <shaderProgram>
+        <fragmentShaderFileName>FCP_DeepOcean.frag.glsl</fragmentShaderFileName>
+        <useTexture>false</useTexture>
+      </shaderProgram>
+    </ShaderDef>
+    <ShaderTypeDef>
+        <defName>FCP_DeepOcean</defName>
+        <shaderPath>FCP_DeepOcean</shaderPath>
+    </ShaderTypeDef>
 </Defs>

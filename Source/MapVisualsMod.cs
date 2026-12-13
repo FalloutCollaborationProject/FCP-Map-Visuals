@@ -1,4 +1,5 @@
 using HarmonyLib;
+using RimWorld.Planet;
 using UnityEngine;
 using Verse;
 
@@ -13,10 +14,12 @@ internal enum WorldLabelStyle
 public sealed class MapVisualsSettings : ModSettings
 {
     internal WorldLabelStyle style = WorldLabelStyle.Classic;
+    internal bool murkyOceans = true;
 
     public override void ExposeData()
     {
         Scribe_Values.Look(ref style, "worldLabelStyle", WorldLabelStyle.Classic);
+        Scribe_Values.Look(ref murkyOceans, "murkyOceans", true);
     }
 }
 
@@ -50,7 +53,20 @@ public sealed class MapVisualsMod : Mod
             selected = WorldLabelStyle.Classic;
         
         listing.Label("Translucent white lettering.");
+        listing.GapLine();
+        bool previous = Settings.murkyOceans;
+        listing.CheckboxLabeled("Murky oceans", ref Settings.murkyOceans);
         listing.End();
+
+        if (previous != Settings.murkyOceans)
+        {
+            OceanTexture.Apply();
+            if (Find.World is { renderer: { } renderer, grid.Surface: { } surface })
+            {
+                renderer.SetDirty<WorldDrawLayer_Terrain>(surface);
+                renderer.SetDirty<WorldDrawLayer_UngeneratedPlanetParts>(surface);
+            }
+        }
 
         if (selected == Settings.style)
             return;
