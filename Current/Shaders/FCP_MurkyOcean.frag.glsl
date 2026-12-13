@@ -29,7 +29,7 @@ const float MacroTextureUVMultiplier = 3.0;
 const float MaxSeaDepthAtElevation = -320.0;
 const float MaxSeaDepthBiomeTexColMultiplier = 0.2;
 const float SeaDepthPowFactor = 1.5;
-const vec4  MaxSeaDepthColor = vec4(0.105, 0.137, 0.125, 1.0);
+const vec4  MaxSeaDepthColor = vec4(0.118, 0.153, 0.155, 1.0);
 
 const float CoastMinElevation = -100.0;
 const float CoastColorStrength = 0.07;
@@ -75,6 +75,7 @@ void main()
     vec4 fin = texture(_MainTex, uv * BiomeTextureUVMultiplier);
     fin *= texture(_MacroTex, uv * MacroTextureUVMultiplier);   // macro overlay, before sea depth (per getOceanColor)
 
+    fin.rgb += vec3(0.013, 0.016, 0.030);
     float elevY = min(vUv.y, 0.0);
     float depthFactor = pow(min(elevY / MaxSeaDepthAtElevation, 1.0), SeaDepthPowFactor);
     fin *= 1.0 - depthFactor * MaxSeaDepthBiomeTexColMultiplier;

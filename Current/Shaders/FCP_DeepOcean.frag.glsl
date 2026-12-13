@@ -13,7 +13,7 @@ layout(set = 0, binding = 1) uniform FragmentUniforms
     mat4 ViewProj;
 } uFragment;
 
-const vec4 MaxSeaDepthColor = vec4(0.105, 0.137, 0.125, 1.0);
+const vec4 MaxSeaDepthColor = vec4(0.118, 0.153, 0.155, 1.0);
 
 const vec3 NightColor = vec3(0.482, 0.603, 0.682);
 const vec3 DayColor   = vec3(1.0, 1.0, 1.0);
