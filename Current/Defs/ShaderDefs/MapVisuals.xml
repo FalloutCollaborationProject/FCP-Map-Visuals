@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+    <ShaderDef>
+        <defName>FCP_OutlinedWorldText</defName>
+        <shaderProgram>
+            <fragmentShaderFileName>FCP_OutlinedWorldText.frag.glsl</fragmentShaderFileName>
+            <transparent>true</transparent>
+            <depthTest>true</depthTest>
+            <depthWrite>false</depthWrite>
+            <cullMode>None</cullMode>
+            <renderQueue>3610</renderQueue>
+        </shaderProgram>
+    </ShaderDef>
+    <ShaderTypeDef>
+        <defName>FCP_OutlinedWorldText</defName>
+        <shaderPath>FCP_OutlinedWorldText</shaderPath>
+    </ShaderTypeDef>
+</Defs>

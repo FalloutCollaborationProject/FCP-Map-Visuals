@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+    <packageId>Rick.FCP.MapVisuals</packageId>
+    <name>FCP - Map Visuals</name>
+    <author>Fallout Collaboration Project</author>
+    <description>Uses Anton for geographical names on the world map in supported Latin-script languages. Other languages retain the original map lettering.</description>
+    <supportedVersions>
+        <li>1.7</li>
+    </supportedVersions>
+    <modDependencies>
+        <li>
+            <packageId>Rick.FCP.Core.Tools</packageId>
+            <displayName>FCP - Tools</displayName>
+            <downloadUrl>https://github.com/FalloutCollaborationProject/FCP-Tools</downloadUrl>
+        </li>
+    </modDependencies>
+    <loadAfter>
+        <li>Rick.FCP.Core.Tools</li>
+    </loadAfter>
+</ModMetaData>
